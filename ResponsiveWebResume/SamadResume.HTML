@@ -1,0 +1,1342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Samad Mehboob - Data Scientist Portfolio</title>
+    <!-- Box Icons -->
+    <link href='https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css' rel='stylesheet'>
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Print CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.css">
+    <style>
+        /*===== GOOGLE FONTS =====*/
+        @import url("https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap");
+        
+        /*===== VARIABLES CSS =====*/
+        :root {
+          --header-height: 3rem;
+          --font-semi: 600;
+          /*===== Colores =====*/
+          --hue-color: 210; /* Changed to blue hue */
+          --first-color: hsl(var(--hue-color), 89%, 60%);
+          --second-color: hsl(var(--hue-color), 56%, 12%);
+          --bg-color: #ffffff;
+          /*===== Fuente y tipografia =====*/
+          --body-font: "Poppins", sans-serif;
+          --big-font-size: 2rem;
+          --h2-font-size: 1.25rem;
+          --normal-font-size: .938rem;
+          --smaller-font-size: .75rem;
+          /*===== Margenes =====*/
+          --mb-2: 1rem;
+          --mb-4: 2rem;
+          --mb-5: 2.5rem;
+          --mb-6: 3rem;
+          /*===== z index =====*/
+          --z-back: -10;
+          --z-fixed: 100;
+        }
+        
+        @media screen and (min-width: 968px) {
+          :root {
+            --big-font-size: 3.5rem;
+            --h2-font-size: 2rem;
+            --normal-font-size: 1rem;
+            --smaller-font-size: .875rem;
+          }
+        }
+        
+        /*===== BASE =====*/
+        *, ::before, ::after {
+          box-sizing: border-box;
+        }
+        
+        html {
+          scroll-behavior: smooth;
+        }
+        
+        body {
+          margin: var(--header-height) 0 0 0;
+          font-family: var(--body-font);
+          font-size: var(--normal-font-size);
+          color: var(--second-color);
+          background-color: var(--bg-color);
+        }
+        
+        h1, h2, p {
+          margin: 0;
+        }
+        
+        ul {
+          margin: 0;
+          padding: 0;
+          list-style: none;
+        }
+        
+        a {
+          text-decoration: none;
+        }
+        
+        img {
+          max-width: 100%;
+          height: auto;
+          display: block;
+        }
+        
+        /*===== CLASS CSS ===== */
+        .section-title {
+          position: relative;
+          font-size: var(--h2-font-size);
+          color: var(--first-color);
+          margin-top: var(--mb-2);
+          margin-bottom: var(--mb-4);
+          text-align: center;
+        }
+        .section-title::after {
+          position: absolute;
+          content: "";
+          width: 64px;
+          height: 0.18rem;
+          left: 0;
+          right: 0;
+          margin: auto;
+          top: 2rem;
+          background-color: var(--first-color);
+        }
+        
+        .section {
+          padding-top: 3rem;
+          padding-bottom: 2rem;
+        }
+        
+        /*===== LAYOUT =====*/
+        .bd-grid {
+          max-width: 1024px;
+          display: grid;
+          margin-left: var(--mb-2);
+          margin-right: var(--mb-2);
+        }
+        
+        .l-header {
+          width: 100%;
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: var(--z-fixed);
+          background-color: var(--bg-color);
+          box-shadow: 0 1px 4px rgba(146, 161, 176, 0.15);
+        }
+        
+        /*===== NAV =====*/
+        .nav {
+          height: var(--header-height);
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          font-weight: var(--font-semi);
+        }
+        @media screen and (max-width: 767px) {
+          .nav__menu {
+            position: fixed;
+            top: var(--header-height);
+            right: -100%;
+            width: 80%;
+            height: 100%;
+            padding: 2rem;
+            background-color: var(--second-color);
+            transition: 0.5s;
+          }
+        }
+        .nav__item {
+          margin-bottom: var(--mb-4);
+        }
+        .nav__link {
+          position: relative;
+          color: #fff;
+        }
+        .nav__link:hover {
+          position: relative;
+        }
+        .nav__link:hover::after {
+          position: absolute;
+          content: "";
+          width: 100%;
+          height: 0.18rem;
+          left: 0;
+          top: 2rem;
+          background-color: var(--first-color);
+        }
+        .nav__logo {
+          color: var(--second-color);
+        }
+        .nav__toggle {
+          color: var(--second-color);
+          font-size: 1.5rem;
+          cursor: pointer;
+        }
+        
+        /*Active menu*/
+        .active-link::after {
+          position: absolute;
+          content: "";
+          width: 100%;
+          height: 0.18rem;
+          left: 0;
+          top: 2rem;
+          background-color: var(--first-color);
+        }
+        
+        /*=== Show menu ===*/
+        .show {
+          right: 0;
+        }
+        
+        /*===== HOME =====*/
+        .home {
+          position: relative;
+          row-gap: 5rem;
+          padding: 4rem 0 5rem;
+        }
+        .home__data {
+          align-self: center;
+        }
+        .home__title {
+          font-size: var(--big-font-size);
+          margin-bottom: var(--mb-5);
+        }
+        .home__title-color {
+          color: var(--first-color);
+        }
+        .home__social {
+          display: flex;
+          flex-direction: column;
+        }
+        .home__social-icon {
+          width: max-content;
+          margin-bottom: var(--mb-2);
+          font-size: 1.5rem;
+          color: var(--second-color);
+        }
+        .home__social-icon:hover {
+          color: var(--first-color);
+        }
+        .home__img {
+          position: absolute;
+          right: 0;
+          bottom: 0;
+          width: 260px;
+        }
+        .home__blob {
+          fill: var(--first-color);
+        }
+        .home__blob-img {
+          width: 360px;
+        }
+        
+        /*BUTTONS*/
+        .button {
+          display: inline-block;
+          background-color: var(--first-color);
+          color: #fff;
+          padding: 0.75rem 2.5rem;
+          font-weight: var(--font-semi);
+          border-radius: 0.5rem;
+          transition: 0.3s;
+        }
+        .button:hover {
+          box-shadow: 0px 10px 36px rgba(0, 0, 0, 0.15);
+        }
+        
+        /* ===== ABOUT =====*/
+        .about__container {
+          row-gap: 2rem;
+          text-align: center;
+        }
+        .about__subtitle {
+          margin-bottom: var(--mb-2);
+        }
+        .about__img {
+          justify-self: center;
+        }
+        .about__img img {
+          width: 200px;
+          border-radius: 0.5rem;
+        }
+        
+        /* ===== SKILLS =====*/
+        .skills__container {
+          row-gap: 2rem;
+          text-align: center;
+        }
+        .skills__subtitle {
+          margin-bottom: var(--mb-2);
+        }
+        .skills__text {
+          margin-bottom: var(--mb-4);
+        }
+        .skills__data {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          position: relative;
+          font-weight: var(--font-semi);
+          padding: 0.5rem 1rem;
+          margin-bottom: var(--mb-4);
+          border-radius: 0.5rem;
+          box-shadow: 0px 4px 25px rgba(14, 36, 49, 0.15);
+        }
+        .skills__icon {
+          font-size: 2rem;
+          margin-right: var(--mb-2);
+          color: var(--first-color);
+        }
+        .skills__names {
+          display: flex;
+          align-items: center;
+        }
+        .skills__bar {
+          position: absolute;
+          left: 0;
+          bottom: 0;
+          background-color: var(--first-color);
+          height: 0.25rem;
+          border-radius: 0.5rem;
+          z-index: var(--z-back);
+        }
+        .skills__python {
+          width: 95%;
+        }
+        .skills__ml {
+          width: 90%;
+        }
+        .skills__sql {
+          width: 85%;
+        }
+        .skills__stats {
+          width: 80%;
+        }
+        .skills__viz {
+          width: 85%;
+        }
+        .skills__cloud {
+          width: 75%;
+        }
+        .skills__bigdata {
+          width: 70%;
+        }
+        .skills__img {
+          border-radius: 0.5rem;
+        }
+        
+        /* ===== WORK =====*/
+        .work__container {
+          row-gap: 2rem;
+        }
+        .work__img {
+          box-shadow: 0px 4px 25px rgba(14, 36, 49, 0.15);
+          border-radius: 0.5rem;
+          overflow: hidden;
+        }
+        .work__img img {
+          transition: 1s;
+        }
+        .work__img img:hover {
+          transform: scale(1.1);
+        }
+        
+        /* Project Cards */
+        .project-card {
+          background: white;
+          border-radius: 0.5rem;
+          padding: 1.5rem;
+          margin-bottom: 2rem;
+          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+          transition: transform 0.3s ease;
+        }
+        
+        .project-card:hover {
+          transform: translateY(-5px);
+        }
+        
+        .project-title {
+          font-size: 1.25rem;
+          color: var(--first-color);
+          margin-bottom: 0.5rem;
+        }
+        
+        .project-tech {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 0.5rem;
+          margin: 1rem 0;
+        }
+        
+        .tech-tag {
+          background: rgba(52, 152, 219, 0.2);
+          color: var(--first-color);
+          padding: 0.25rem 0.75rem;
+          border-radius: 20px;
+          font-size: 0.75rem;
+        }
+        
+        /* ===== CONTACT =====*/
+        .contact__input {
+          width: 100%;
+          font-size: var(--normal-font-size);
+          font-weight: var(--font-semi);
+          padding: 1rem;
+          border-radius: 0.5rem;
+          border: 1.5px solid var(--second-color);
+          outline: none;
+          margin-bottom: var(--mb-4);
+        }
+        .contact__button {
+          display: block;
+          border: none;
+          outline: none;
+          font-size: var(--normal-font-size);
+          cursor: pointer;
+          margin-left: auto;
+        }
+        
+        /* ===== FOOTER =====*/
+        .footer {
+          background-color: var(--second-color);
+          color: #fff;
+          text-align: center;
+          font-weight: var(--font-semi);
+          padding: 2rem 0;
+        }
+        .footer__title {
+          font-size: 2rem;
+          margin-bottom: var(--mb-4);
+        }
+        .footer__social {
+          margin-bottom: var(--mb-4);
+        }
+        .footer__icon {
+          font-size: 1.5rem;
+          color: #fff;
+          margin: 0 var(--mb-2);
+        }
+        .footer__copy {
+          font-size: var(--smaller-font-size);
+        }
+        
+        /* ===== MEDIA QUERIES=====*/
+        @media screen and (max-width: 320px) {
+          .home {
+            row-gap: 2rem;
+          }
+          .home__img {
+            width: 200px;
+          }
+        }
+        @media screen and (min-width: 576px) {
+          .home {
+            padding: 4rem 0 2rem;
+          }
+          .home__social {
+            padding-top: 0;
+            padding-bottom: 2.5rem;
+            flex-direction: row;
+            align-self: flex-end;
+          }
+          .home__social-icon {
+            margin-bottom: 0;
+            margin-right: var(--mb-4);
+          }
+          .home__img {
+            width: 300px;
+            bottom: 25%;
+          }
+          .about__container {
+            grid-template-columns: repeat(2, 1fr);
+            align-items: center;
+            text-align: initial;
+          }
+          .skills__container {
+            grid-template-columns: 0.7fr;
+            justify-content: center;
+            column-gap: 1rem;
+          }
+          .work__container {
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 2rem;
+            padding-top: 2rem;
+          }
+          .contact__form {
+            width: 360px;
+            padding-top: 2rem;
+          }
+          .contact__container {
+            justify-items: center;
+          }
+        }
+        @media screen and (min-width: 768px) {
+          body {
+            margin: 0;
+          }
+          .section {
+            padding-top: 4rem;
+            padding-bottom: 3rem;
+          }
+          .section-title {
+            margin-bottom: var(--mb-6);
+          }
+          .section-title::after {
+            width: 80px;
+            top: 3rem;
+          }
+          .nav {
+            height: calc(var(--header-height) + 1.5rem);
+          }
+          .nav__list {
+            display: flex;
+            padding-top: 0;
+          }
+          .nav__item {
+            margin-left: var(--mb-6);
+            margin-bottom: 0;
+          }
+          .nav__toggle {
+            display: none;
+          }
+          .nav__link {
+            color: var(--second-color);
+          }
+          .home {
+            padding: 8rem 0 2rem;
+          }
+          .home__img {
+            width: 400px;
+            bottom: 10%;
+          }
+          .about__container {
+            padding-top: 2rem;
+          }
+          .about__img img {
+            width: 300px;
+          }
+          .skills__container {
+            grid-template-columns: repeat(2, 1fr);
+            column-gap: 2rem;
+            align-items: center;
+            text-align: initial;
+          }
+          .work__container {
+            grid-template-columns: repeat(3, 1fr);
+            column-gap: 2rem;
+          }
+        }
+        @media screen and (min-width: 992px) {
+          .bd-grid {
+            margin-left: auto;
+            margin-right: auto;
+          }
+          .home {
+            padding: 10rem 0 2rem;
+          }
+          .home__img {
+            width: 450px;
+          }
+        }
+
+        /* Dark Mode Toggle */
+        .theme-toggle {
+          position: fixed;
+          bottom: 20px;
+          right: 20px;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: var(--first-color);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          z-index: 99;
+          border: none;
+          outline: none;
+        }
+
+        /* Data Science Specific Styles */
+        .ds-badge {
+          display: inline-block;
+          background: linear-gradient(135deg, #3498db, #2c3e50);
+          color: white;
+          padding: 0.5rem 1rem;
+          border-radius: 20px;
+          font-size: 0.8rem;
+          margin: 0.5rem 0.5rem 0.5rem 0;
+        }
+
+        .timeline {
+          position: relative;
+          padding-left: 30px;
+        }
+
+        .timeline::before {
+          content: "";
+          position: absolute;
+          top: 0;
+          left: 10px;
+          height: 100%;
+          width: 2px;
+          background-color: var(--first-color);
+        }
+
+        .timeline-item {
+          position: relative;
+          margin-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+          content: "";
+          position: absolute;
+          top: 5px;
+          left: -28px;
+          width: 16px;
+          height: 16px;
+          border-radius: 50%;
+          background-color: #e74c3c;
+          border: 3px solid var(--first-color);
+        }
+
+        .timeline-date {
+          font-style: italic;
+          color: var(--first-color);
+          margin-bottom: 0.5rem;
+          display: block;
+        }
+
+        .timeline-content ul {
+          margin-left: 1.5rem;
+        }
+
+        .timeline-content ul li {
+          margin-bottom: 0.5rem;
+        }
+
+        /* Print Button */
+        .print-button {
+          position: fixed;
+          bottom: 80px;
+          right: 20px;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: var(--first-color);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          z-index: 99;
+          border: none;
+          outline: none;
+        }
+
+        /* Download Button */
+        .download-button {
+          position: fixed;
+          bottom: 140px;
+          right: 20px;
+          width: 50px;
+          height: 50px;
+          border-radius: 50%;
+          background-color: var(--first-color);
+          color: white;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          cursor: pointer;
+          box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+          z-index: 99;
+          border: none;
+          outline: none;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+          --second-color: #ecf0f1;
+          --bg-color: #2c3e50;
+          background-color: var(--bg-color);
+          color: var(--second-color);
+        }
+
+        body.dark-mode .l-header,
+        body.dark-mode .project-card,
+        body.dark-mode .skills__data {
+          background-color: #34495e;
+          color: var(--second-color);
+        }
+
+        body.dark-mode .nav__link {
+          color: var(--second-color);
+        }
+
+        body.dark-mode .contact__input {
+          background-color: #34495e;
+          color: var(--second-color);
+          border-color: var(--second-color);
+        }
+
+        /* Hide elements for print */
+        @media print {
+          .theme-toggle, .print-button, .download-button, .nav {
+            display: none !important;
+          }
+          
+          body {
+            background-color: white !important;
+            color: black !important;
+            font-size: 12pt;
+          }
+          
+          .section {
+            page-break-after: avoid;
+            page-break-inside: avoid;
+          }
+          
+          .project-card {
+            page-break-inside: avoid;
+          }
+          
+          a::after {
+            content: " (" attr(href) ")";
+            font-size: 0.8em;
+            font-weight: normal;
+          }
+        }
+
+
+        /* ...existing code... */
+body.dark-mode .footer {
+    background-color: #23272f !important;
+    color: #fff !important;
+}
+body.dark-mode .footer__icon {
+    color: #fff !important;
+}
+/* ...existing code... */
+    </style>
+</head>
+<body>
+    <!--===== HEADER =====-->
+    <header class="l-header">
+        <nav class="nav bd-grid">
+            <div>
+                <a href="#" class="nav__logo">Samad</a>
+            </div>
+
+            <div class="nav__menu" id="nav-menu">
+                <ul class="nav__list">
+                    <li class="nav__item"><a href="#home" class="nav__link active-link">Home</a></li>
+                    <li class="nav__item"><a href="#about" class="nav__link">About</a></li>
+                    <li class="nav__item"><a href="#skills" class="nav__link">Skills</a></li>
+                    <li class="nav__item"><a href="#work" class="nav__link">Projects</a></li>
+                    <li class="nav__item"><a href="#experience" class="nav__link">Experience</a></li>
+                    <li class="nav__item"><a href="#education" class="nav__link">Education</a></li>
+                    <li class="nav__item"><a href="#contact" class="nav__link">Contact</a></li>
+                </ul>
+            </div>
+
+            <div class="nav__toggle" id="nav-toggle">
+                <i class='bx bx-menu'></i>
+            </div>
+        </nav>
+    </header>
+
+    <main class="l-main">
+        <!--===== HOME =====-->
+        <section class="home bd-grid" id="home">
+            <div class="home__data">
+                <h1 class="home__title">Hi,<br>I'am <span class="home__title-color">Samad Mehboob</span><br> Data Scientist</h1>
+                <p>Transforming data into actionable insights with machine learning and AI</p>
+                <br>
+                <a href="#contact" class="button">Contact</a>
+                
+                <a href="#" class="button" id="downloadResume" style="margin-left: 1rem;">Download CV</a>
+            </div>
+
+            <div class="home__social">
+                <a href="https://linkedin.com/in/samad-mehboob-70790a309" class="home__social-icon"><i class='bx bxl-linkedin'></i></a>
+                <a href="https://github.com/Samad-940" class="home__social-icon"><i class='bx bxl-github' ></i></a>
+                <a href="mailto:samadmehboob940@gmail.com" class="home__social-icon"><i class='bx bx-envelope' ></i></a>
+                <a href="tel:03707406911" class="home__social-icon"><i class='bx bx-phone' ></i></a>
+            </div>
+
+            <div class="home__img">
+                <svg class="home__blob" viewBox="0 0 479 467" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+                    <mask id="mask0" mask-type="alpha">
+                        <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
+                    </mask>
+                    <g mask="url(#mask0)">
+                        <path d="M9.19024 145.964C34.0253 76.5814 114.865 54.7299 184.111 29.4823C245.804 6.98884 311.86 -14.9503 370.735 14.143C431.207 44.026 467.948 107.508 477.191 174.311C485.897 237.229 454.931 294.377 416.506 344.954C373.74 401.245 326.068 462.801 255.442 466.189C179.416 469.835 111.552 422.137 65.1576 361.805C17.4835 299.81 -17.1617 219.583 9.19024 145.964Z"/>
+                        <image class="home__blob-img" x="50" y="60" href="img/work8.png.png"/>
+                    </g>
+                </svg>
+            </div>
+        </section>
+
+        <!--===== ABOUT =====-->
+        <section class="about section " id="about">
+            <h2 class="section-title">About</h2>
+
+            <div class="about__container bd-grid">
+                <div class="about__img">
+                    <img src="img/work9.jpg.jpg" alt="Samad Mehboob">
+                </div>
+                
+                <div>
+                    <h2 class="about__subtitle">I'm a Data Scientist</h2>
+                    <p class="about__text">With expertise in machine learning, data analysis, and AI solutions. I specialize in transforming complex data into actionable insights that drive business decisions.</p>
+                    <p class="about__text">My expertise includes predictive modeling, natural language processing, and data visualization. I'm passionate about applying cutting-edge techniques to solve real-world problems.</p>
+                    
+                    <div style="margin-top: 1.5rem;">
+                        <span class="ds-badge">Machine Learning</span>
+                        <span class="ds-badge">Deep Learning</span>
+                        <span class="ds-badge">Data Visualization</span>
+                        <span class="ds-badge">Python</span>
+                        <span class="ds-badge">AI Solutions</span>
+                    </div>
+                </div>                                   
+            </div>
+        </section>
+
+        <!--===== SKILLS =====-->
+        <section class="skills section" id="skills">
+            <h2 class="section-title">Skills</h2>
+
+            <div class="skills__container bd-grid">          
+                <div>
+                    <h2 class="skills__subtitle">Technical Skills</h2>
+                    <p class="skills__text">My expertise spans across the entire data science pipeline, from data collection to model deployment.</p>
+                    
+                    <!-- Python -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fab fa-python skills__icon'></i>
+                            <span class="skills__name">Python</span>
+                        </div>
+                        <div class="skills__bar skills__python"></div>
+                        <div>
+                            <span class="skills__percentage">90%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Machine Learning -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fas fa-brain skills__icon'></i>
+                            <span class="skills__name">Machine Learning</span>
+                        </div>
+                        <div class="skills__bar skills__ml"></div>
+                        <div>
+                            <span class="skills__percentage">75%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- SQL -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fas fa-database skills__icon'></i>
+                            <span class="skills__name">SQL</span>
+                        </div>
+                        <div class="skills__bar skills__sql"></div>
+                        <div>
+                            <span class="skills__percentage">75%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Statistics -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fas fa-chart-line skills__icon'></i>
+                            <span class="skills__name">Statistics</span>
+                        </div>
+                        <div class="skills__bar skills__stats"></div>
+                        <div>
+                            <span class="skills__percentage">60%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Data Visualization -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fas fa-chart-bar skills__icon'></i>
+                            <span class="skills__name">Data Visualization</span>
+                        </div>
+                        <div class="skills__bar skills__viz"></div>
+                        <div>
+                            <span class="skills__percentage">80%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Web Scraping -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fas fa-globe skills__icon'></i>
+                            <span class="skills__name">Web Scraping</span>
+                        </div>
+                        <div class="skills__bar skills__cloud"></div>
+                        <div>
+                            <span class="skills__percentage">70%</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Big Data -->
+                    <div class="skills__data">
+                        <div class="skills__names">
+                            <i class='fas fa-server skills__icon'></i>
+                            <span class="skills__name">Big Data</span>
+                        </div>
+                        <div class="skills__bar skills__bigdata"></div>
+                        <div>
+                            <span class="skills__percentage">50%</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div>              
+                    <img src="img/work7.png.png" alt="Data Science Skills" class="skills__img">
+                </div>
+            </div>
+        </section>
+
+        <!--===== WORK =====-->
+        <section class="work section" id="work">
+            <h2 class="section-title">Projects</h2>
+
+            <div class="bd-grid">
+                <!-- Project 1 -->
+                <div class="project-card">
+                    <h3 class="project-title">Boston House Price Prediction</h3>
+                    <p>Developed a machine learning model to predict house prices in Boston using various features like crime rate, number of rooms, and accessibility to highways. Achieved 85% accuracy with Random Forest algorithm.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">Scikit-learn</span>
+                        <span class="tech-tag">Pandas</span>
+                        <span class="tech-tag">Matplotlib</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://github.com/Samad-940/Boston-House-Price-Prediction" class="button" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Code</a>
+                    </div>
+                </div>
+                
+                <!-- Project 2 -->
+                <div class="project-card">
+                    <h3 class="project-title">Analyze Internship Performance Data and Predict Dropouts</h3>
+                  <p>Designed and implemented a data-driven solution to analyze internship performance and predict potential dropouts using decision tree classification. The project involved cleaning and transforming raw performance data, exploring trends, and engineering relevant features. Built a predictive model to identify interns at risk of dropping out, achieving meaningful accuracy and interpretability. The model's insights supported proactive decision-making, and feature importance helped highlight key performance indicators.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">JavaScript</span>
+                        <span class="tech-tag">Chrome API</span>
+                        <span class="tech-tag">HTML/CSS</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://github.com/Samad-940/Internship-Auto-Refresh" class="button" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Code</a>
+                    </div>
+                </div>
+                
+                <!-- Project 3 -->
+                <div class="project-card">
+                    <h3 class="project-title">Reddit Post Fetcher using PRAW</h3>
+                    <p>Built a Python application using PRAW (Python Reddit API Wrapper) to fetch and analyze posts from Reddit. Implemented sentiment analysis and topic modeling on fetched data.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">PRAW</span>
+                        <span class="tech-tag">NLTK</span>
+                        <span class="tech-tag">Flask</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://github.com/Samad-940/Reddit-Post-Fetcher" class="button" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Code</a>
+                    </div>
+                </div>
+
+                <!-- Project 4 -->
+                <div class="project-card">
+                    <h3 class="project-title">Malicious URL Detection Model</h3>
+                    <p>Developed a machine learning model to classify URLs as malicious or benign. Used feature extraction from URLs and achieved 92% accuracy with XGBoost classifier.</p>
+                    <div class="project-tech">
+                        <span class="tech-tag">Python</span>
+                        <span class="tech-tag">XGBoost</span>
+                        <span class="tech-tag">Feature Engineering</span>
+                        <span class="tech-tag">Cyber Security</span>
+                    </div>
+                    <div style="display: flex; gap: 1rem;">
+                        <a href="https://github.com/Samad-940/Malicious-URL-Detector" class="button" style="padding: 0.5rem 1rem; font-size: 0.9rem;">View Code</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section class="section" id="experience">
+            <h2 class="section-title">Experience</h2>
+            
+            <div class="bd-grid">
+                <div class="timeline">
+                    <!-- Experience 1 -->
+                    <div class="timeline-item">
+                        <span class="timeline-date">2025 - Present</span>
+                        <div class="timeline-content">
+                            <h3>Data Science Intern</h3>
+                            <p>CodexCrafters Ltd.</p>
+                            <br>
+                            <ul>
+                                <p>As a Data Science Intern at CodexCrafters Ltd., I worked on real-world datasets to extract actionable insights through data preprocessing, exploratory data analysis, and predictive modeling. I contributed to projects involving sales forecasting, intern dropout prediction, and customer behavior analysis. I utilized Python, Pandas, Scikit-learn, and visualization tools like Matplotlib and Plotly to communicate findings effectively. My role enhanced my skills in machine learning, feature engineering, and data storytelling while collaborating in a fast-paced team environment.</p>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <!-- Experience 2 -->
+                    <!-- <div class="timeline-item">
+                        <span class="timeline-date">2021 - 2022</span>
+                        <div class="timeline-content">
+                            <h3>Machine Learning Researcher</h3>
+                            <p>University AI Lab</p>
+                            <ul>
+                                <li>Researched novel deep learning architectures for NLP</li>
+                                <li>Published paper on transformer models for text classification</li>
+                                <li>Mentored junior researchers in ML techniques</li>
+                            </ul>
+                        </div>
+                    </div> -->
+                    
+                    <!-- Experience 3 -->
+                    <!-- <div class="timeline-item">
+                        <span class="timeline-date">2020 - 2021</span>
+                        <div class="timeline-content">
+                            <h3>Data Analyst</h3>
+                            <p>Financial Services Inc.</p>
+                            <ul>
+                                <li>Performed exploratory data analysis on financial datasets</li>
+                                <li>Automated reporting processes saving 15 hours/week</li>
+                                <li>Identified key trends leading to cost optimizations</li>
+                            </ul>
+                        </div> -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Education Section -->
+        <section class="section" id="education">
+            <h2 class="section-title">Education</h2>
+            
+            <div class="bd-grid">
+                <div class="timeline">
+                    <!-- Education 1 -->
+                    <div class="timeline-item">
+                        <span class="timeline-date">2023 - 2027</span>
+                        <div class="timeline-content">
+                            <h3>Bs in Software Engineering</h3>
+                            <p> Islamia University of Bahawalpur</p>
+                            <p>Specialization in Data Science</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Education 2 -->
+                    <div class="timeline-item">
+                        <span class="timeline-date">2020 - 2022</span>
+                        <div class="timeline-content">
+                            <h3>Intermediat</h3>
+                            <p>Nice College RYK</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!--===== CONTACT =====-->
+        <section class="contact section" id="contact">
+            <h2 class="section-title">Contact</h2>
+
+            <div class="contact__container bd-grid">
+                <form action="" class="contact__form" id="contactForm">
+                    <input type="text" placeholder="Name" class="contact__input" required>
+                    <input type="email" placeholder="Email" class="contact__input" required>
+                    <textarea name="" id="" cols="0" rows="10" placeholder="Your Message" class="contact__input" required></textarea>
+                    <input type="submit" value="Send" class="contact__button button">
+                </form>
+                
+                <div style="text-align: center; margin-top: 2rem;">
+                    <p>Or reach out directly:</p>
+                    <div style="display: flex; justify-content: center; gap: 1.5rem; margin-top: 1rem;">
+                        <a href="mailto:samadmehboob940@gmail.com" style="color: var(--first-color);">
+                            <i class='bx bx-envelope' style="font-size: 1.5rem;"></i>
+                            <span style="display: block; font-size: 0.8rem;">Email</span>
+                        </a>
+                        <a href="tel:03707406911" style="color: var(--first-color);">
+                            <i class='bx bx-phone' style="font-size: 1.5rem;"></i>
+                            <span style="display: block; font-size: 0.8rem;">03707406911</span>
+                        </a>
+                        <a href="https://linkedin.com/in/samad-mehboob-70790a309" style="color: var(--first-color);">
+                            <i class='bx bxl-linkedin' style="font-size: 1.5rem;"></i>
+                            <span style="display: block; font-size: 0.8rem;">LinkedIn</span>
+                        </a>
+                        <a href="https://github.com/Samad-940" style="color: var(--first-color);">
+                            <i class='bx bxl-github' style="font-size: 1.5rem;"></i>
+                            <span style="display: block; font-size: 0.8rem;">GitHub</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!--===== FOOTER =====-->
+    <footer class="footer">
+        <p class="footer__title">Samad Mehboob</p>
+        <div class="footer__social">
+            <a href="https://linkedin.com/in/samad-mehboob-70790a309" class="footer__icon"><i class='bx bxl-linkedin' ></i></a>
+            <a href="https://github.com/Samad-940" class="footer__icon"><i class='bx bxl-github' ></i></a>
+            <a href="mailto:samadmehboob940@gmail.com" class="footer__icon"><i class='bx bx-envelope' ></i></a>
+            <a href="tel:03707406911" class="footer__icon"><i class='bx bx-phone' ></i></a>
+        </div>
+        <p class="footer__copy">&#169; 2023. All rights reserved</p>
+    </footer>
+
+    <!-- Dark Mode Toggle -->
+    <button class="theme-toggle" id="themeToggle">
+        <i class='bx bx-moon'></i>
+    </button>
+
+    <!-- Print Button -->
+    <button class="print-button" id="printButton" title="Print Portfolio">
+        <i class='bx bx-printer'></i>
+    </button>
+
+    <!-- Download Button -->
+    <button class="download-button" id="downloadButton" title="Download PDF">
+        <i class='bx bx-download'></i>
+    </button>
+
+    <!--===== SCROLL REVEAL =====-->
+    <script src="https://unpkg.com/scrollreveal"></script>
+    
+    <!-- Print.js library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/print-js/1.6.0/print.min.js"></script>
+    
+    <!-- html2pdf library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+
+    <!--===== MAIN JS =====-->
+    <script>
+        /*===== MENU SHOW =====*/ 
+        const showMenu = (toggleId, navId) =>{
+            const toggle = document.getElementById(toggleId),
+            nav = document.getElementById(navId)
+
+            if(toggle && nav){
+                toggle.addEventListener('click', ()=>{
+                    nav.classList.toggle('show')
+                })
+            }
+        }
+        showMenu('nav-toggle','nav-menu')
+
+        /*==================== REMOVE MENU MOBILE ====================*/
+        const navLink = document.querySelectorAll('.nav__link')
+
+        function linkAction(){
+            const navMenu = document.getElementById('nav-menu')
+            // When we click on each nav__link, we remove the show-menu class
+            navMenu.classList.remove('show')
+        }
+        navLink.forEach(n => n.addEventListener('click', linkAction))
+
+        /*==================== SCROLL SECTIONS ACTIVE LINK ====================*/
+        const sections = document.querySelectorAll('section[id]')
+
+        const scrollActive = () =>{
+            const scrollDown = window.scrollY
+
+          sections.forEach(current =>{
+                const sectionHeight = current.offsetHeight,
+                      sectionTop = current.offsetTop - 58,
+                      sectionId = current.getAttribute('id'),
+                      sectionsClass = document.querySelector('.nav__menu a[href*=' + sectionId + ']')
+                
+                if(scrollDown > sectionTop && scrollDown <= sectionTop + sectionHeight){
+                    sectionsClass.classList.add('active-link')
+                }else{
+                    sectionsClass.classList.remove('active-link')
+                }                                                    
+            })
+        }
+        window.addEventListener('scroll', scrollActive)
+
+        /*===== SCROLL REVEAL ANIMATION =====*/
+        const sr = ScrollReveal({
+            origin: 'top',
+            distance: '60px',
+            duration: 2000,
+            delay: 200,
+        //     reset: true
+        });
+
+        sr.reveal('.home__data, .about__img, .skills__subtitle, .skills__text',{}); 
+        sr.reveal('.home__img, .about__subtitle, .about__text, .skills__img',{delay: 400}); 
+        sr.reveal('.home__social-icon',{ interval: 200}); 
+        sr.reveal('.skills__data, .work__img, .contact__input',{interval: 200}); 
+
+        /* Dark Mode Toggle */
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.body;
+        
+        // Check for saved theme preference or use preferred color scheme
+        const currentTheme = localStorage.getItem('theme') || 
+                            (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        
+        if (currentTheme === 'dark') {
+            body.classList.add('dark-mode');
+            themeToggle.innerHTML = '<i class="bx bx-sun"></i>';
+            // Update colors for dark mode
+            document.documentElement.style.setProperty('--second-color', '#ecf0f1');
+            document.documentElement.style.setProperty('--bg-color', '#2c3e50');
+        }
+        
+        themeToggle.addEventListener('click', () => {
+            body.classList.toggle('dark-mode');
+            const theme = body.classList.contains('dark-mode') ? 'dark' : 'light';
+            localStorage.setItem('theme', theme);
+            
+            if (theme === 'dark') {
+                themeToggle.innerHTML = '<i class="bx bx-sun"></i>';
+                document.documentElement.style.setProperty('--second-color', '#ecf0f1');
+                document.documentElement.style.setProperty('--bg-color', '#2c3e50');
+            } else {
+                themeToggle.innerHTML = '<i class="bx bx-moon"></i>';
+                document.documentElement.style.setProperty('--second-color', '#2c3e50');
+                document.documentElement.style.setProperty('--bg-color', '#ffffff');
+            }
+        });
+
+        /* Print Functionality */
+        document.getElementById('printButton').addEventListener('click', function() {
+            printJS({
+                printable: 'l-main',
+                type: 'html',
+                css: ['https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css', 
+                      'https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css'],
+                scanStyles: true,
+                targetStyles: ['*']
+            });
+        });
+
+        /* Download as PDF */
+        document.getElementById('downloadButton').addEventListener('click', function() {
+            const element = document.getElementById('l-main');
+            const opt = {
+                margin:       10,
+                filename:     'Samad_Mehboob_Portfolio.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().from(element).set(opt).save();
+        });
+
+        /* Download Resume Button */
+        document.getElementById('downloadResume').addEventListener('click', function(e) {
+            e.preventDefault();
+            // This would typically link to your actual resume PDF
+            // For now, we'll use the same functionality as the download button
+            const element = document.getElementById('l-main');
+            const opt = {
+                margin:       10,
+                filename:     'Samad_Mehboob_Resume.pdf',
+                image:        { type: 'jpeg', quality: 0.98 },
+                html2canvas:  { scale: 2 },
+                jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+            
+            html2pdf().from(element).set(opt).save();
+        });
+
+        /* Contact Form Submission */
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your message! I will get back to you soon.');
+            this.reset();
+        });
+
+
+
+
+        /* Smooth Scrolling */
+
+        // ...existing code...
+
+/* Print Functionality */
+const printBtn = document.getElementById('printButton');
+if (printBtn && typeof printJS === 'function') {
+    printBtn.addEventListener('click', function() {
+        printJS({
+            printable: 'l-main',
+            type: 'html',
+            css: [
+                'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
+                'https://cdn.jsdelivr.net/npm/boxicons@2.0.5/css/boxicons.min.css'
+            ],
+            scanStyles: true,
+            targetStyles: ['*']
+        });
+    });
+} else {
+    console.error('PrintJS library not loaded or printButton not found.');
+}
+
+/* Download as PDF */
+const downloadBtn = document.getElementById('downloadButton');
+if (downloadBtn && typeof html2pdf !== 'undefined') {
+    downloadBtn.addEventListener('click', function() {
+        const element = document.querySelector('.l-main');
+        const opt = {
+            margin:       10,
+            filename:     'Samad_Mehboob_Portfolio.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().from(element).set(opt).save();
+    });
+} else {
+    console.error('html2pdf library not loaded or downloadButton not found.');
+}
+
+/* Download Resume Button */
+const downloadResumeBtn = document.getElementById('downloadResume');
+if (downloadResumeBtn && typeof html2pdf !== 'undefined') {
+    downloadResumeBtn.addEventListener('click', function(e) {
+        e.preventDefault();
+        const element = document.querySelector('.l-main');
+        const opt = {
+            margin:       10,
+            filename:     'Samad_Mehboob_Resume.pdf',
+            image:        { type: 'jpeg', quality: 0.98 },
+            html2canvas:  { scale: 2 },
+            jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' }
+        };
+        html2pdf().from(element).set(opt).save();
+    });
+} else {
+    console.error('html2pdf library not loaded or downloadResume not found.');
+}
+
+// ...existing code...
+
+
+
+
+    </script>
+</body>
+</html>
